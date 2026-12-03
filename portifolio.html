@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Matheus Barbosa da Silva | Engenheiro Mecânico</title>
+  <meta name="description" content="Portfólio de Matheus Barbosa da Silva, estudante de Engenharia Mecânica, com projetos de Power BI, habilidades e formação profissional.">
+  <meta name="author" content="Matheus Barbosa da Silva">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matheus Barbosa da Silva | Engenheiro Mecânico">
+  <meta property="og:description" content="Conheça meus projetos, habilidades e trajetória profissional.">
+  <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/perfil.jpg">
+
+  <meta name="theme-color" content="#111111">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* =========================
+       CONFIGURAÇÕES GERAIS
+    ========================= */
+
+    :root {
+      color-scheme: dark;
+
+      --bg: #111111;
+      --surface: #181818;
+      --surface-hover: #202020;
+      --text: #f4f4f4;
+      --muted: #bdbdbd;
+      --border: #333333;
+      --accent: #b52b2b;
+      --accent-hover: #d13b3b;
+      --tag-bg: #292929;
+      --header-bg: rgba(17, 17, 17, 0.92);
+
+      --container: 1120px;
+      --header-height: 76px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+
+      --bg: #f7f7f7;
+      --surface: #ffffff;
+      --surface-hover: #eeeeee;
+      --text: #171717;
+      --muted: #555555;
+      --border: #dddddd;
+      --accent: #931a1a;
+      --accent-hover: #741313;
+      --tag-bg: #eeeeee;
+      --header-bg: rgba(247, 247, 247, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 20px);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent-hover);
+      outline-offset: 5px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 105px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: var(--header-height);
+    }
+
+    .section-heading {
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent-hover);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.2;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 14px;
+      font-size: 0.98rem;
+    }
+
+    /* =========================
+       MENU
+    ========================= */
+
+    .header {
+      height: var(--header-height);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--accent-hover);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================
+       BOTÕES
+    ========================= */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 760px;
+      min-height: min(850px, 100svh);
+      display: flex;
+      align-items: center;
+      padding: 150px 0 100px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-hover);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8.5vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: -5px;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .hero h1 span {
+      color: var(--muted);
+      display: block;
+    }
+
+    .hero-role {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      margin-top: 25px;
+      font-weight: 500;
+    }
+
+    .hero-location {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      margin-top: 25px;
+      line-height: 1.8;
+    }
+
+    .hero-description strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 65px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-bottom i {
+      color: var(--accent-hover);
+    }
+
+    /* =========================
+       HABILIDADES
+    ========================= */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-group {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .skill-group h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-group > p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag i {
+      color: var(--accent-hover);
+    }
+
+    .tag.highlight {
+      border-color: var(--accent);
+    }
+
+    /* =========================
+       PROJETOS
+    ========================= */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .project-cover {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: #202020;
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .project-cover {
+      background: #e9e9e9;
+    }
+
+    .project-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(var(--muted) 1px, transparent 1px),
+        linear-gradient(90deg, var(--muted) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .cover-icon {
+      color: var(--accent-hover);
+      font-size: 3rem;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .cover-number {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+    }
+
+    .project-body {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-category {
+      color: var(--accent-hover);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .project-body h3 {
+      font-size: 1.25rem;
+      margin: 12px 0;
+    }
+
+    .project-body > p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.8;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .project-body .tags {
+      margin-bottom: 25px;
+    }
+
+    .project-body .tag {
+      font-size: 0.72rem;
+      padding: 6px 10px;
+    }
+
+    .project-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+    }
+
+    /* =========================
+       FORMAÇÃO E CERTIFICADOS
+    ========================= */
+
+    .timeline {
+      max-width: 850px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 25px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-date {
+      color: var(--accent-hover);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 7px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .timeline-content .institution {
+      color: var(--muted);
+      margin-top: 7px;
+      font-size: 0.82rem;
+    }
+
+    /* =========================
+       IDIOMAS
+    ========================= */
+
+    .language-card {
+      max-width: 420px;
+      padding: 25px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .language-info {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .language-icon {
+      color: var(--accent-hover);
+      font-size: 1.5rem;
+    }
+
+    .language-info h3 {
+      font-size: 1rem;
+    }
+
+    .language-info p {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .language-level {
+      font-size: 0.77rem;
+      color: var(--accent-hover);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* =========================
+       CONTATO
+    ========================= */
+
+    .contact-section {
+      text-align: center;
+    }
+
+    .contact-section .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .contact-section .section-description {
+      margin-inline: auto;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 850px;
+      margin: 45px auto 0;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      padding: 30px 15px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      transition: border-color 0.2s, transform 0.2s;
+      min-width: 0;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .contact-card i {
+      font-size: 1.7rem;
+      color: var(--accent-hover);
+    }
+
+    .contact-card strong {
+      font-size: 0.9rem;
+    }
+
+    .contact-card span {
+      color: var(--muted);
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================
+       RODAPÉ
+    ========================= */
+
+    .footer {
+      padding: 28px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .back-top:hover {
+      color: var(--accent-hover);
+    }
+
+    /* =========================
+       ANIMAÇÕES
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 950px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 68px;
+      }
+
+      .container {
+        width: min(100% - 36px, var(--container));
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(var(--header-height) + 1px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 18px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 13px 5px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero {
+        min-height: 720px;
+        min-height: 90svh;
+        padding: 140px 0 80px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero-bottom {
+        margin-top: 45px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-cover {
+        height: 210px;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+
+      .contact-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 20px;
+      }
+
+      .contact-card i {
+        width: 35px;
+        text-align: center;
+      }
+
+      .contact-card span {
+        margin-left: auto;
+        text-align: right;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .logo {
+        font-size: 1.05rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 14vw, 4rem);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-bottom {
+        font-size: 0.68rem;
+      }
+
+      .skill-group {
+        padding: 23px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .language-card {
+        padding: 22px 18px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU FIXO -->
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+
+      <a href="#inicio" class="logo" aria-label="Matheus Barbosa - início">
+        MB<span>.</span>
+      </a>
+
+      <div class="nav-right">
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#certificados">Certificados</a></li>
+          <li><a href="#idiomas">Idiomas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Alternar tema"
+          title="Alternar tema">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navLinks">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content reveal">
+
+          <div class="hero-label">
+            PORTFÓLIO PESSOAL / 2026
+          </div>
+
+          <h1>
+            Matheus
+            <span>Barbosa.</span>
+          </h1>
+
+          <p class="hero-role">
+            Estudante de Engenharia Mecânica
+          </p>
+
+          <p class="hero-location">
+            <i class="fa-solid fa-location-dot"></i>
+            Campinas, São Paulo — Brasil
+          </p>
+
+          <p class="hero-description">
+            Desenvolvendo a engrenagem que coloca o mundo em movimento.
+            <strong>Conhecimento, tecnologia e criatividade</strong>
+            como ferramentas para transformar ideias em soluções.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">
+              Ver projetos
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#contato" class="btn btn-outline">
+              Fale comigo
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+
+          <div class="hero-bottom">
+            <i class="fa-solid fa-code"></i>
+            <span>Engenharia · Tecnologia · Desenvolvimento</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">01 / Competências</span>
+          <h2 class="section-title">Minhas habilidades<span style="color:var(--accent-hover)">.</span></h2>
+          <p class="section-description">
+            Ferramentas e competências que fazem parte da minha formação
+            e do meu desenvolvimento profissional.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <article class="skill-group reveal">
+            <h3>Ferramentas e tecnologia</h3>
+            <p>Conhecimentos técnicos e ferramentas digitais.</p>
+
+            <div class="tags">
+              <span class="tag highlight">
+                <i class="fa-solid fa-chart-column"></i> Power BI
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-palette"></i> Canvas
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-file-powerpoint"></i> PowerPoint
+              </span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3>Competências profissionais</h3>
+            <p>Habilidades interpessoais e organizacionais.</p>
+
+            <div class="tags">
+              <span class="tag">
+                <i class="fa-solid fa-headset"></i> Atendimento ao Cliente
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-handshake"></i> Vendas
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-people-group"></i> Trabalho em equipe
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-list-check"></i> Organização
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section" id="projetos">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">02 / Portfólio</span>
+          <h2 class="section-title">Projetos em destaque<span style="color:var(--accent-hover)">.</span></h2>
+          <p class="section-description">
+            Projetos desenvolvidos para aplicar conhecimentos,
+            explorar dados e transformar informações em visualizações.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJETO 01 -->
+          <article class="project-card reveal">
+
+            <div class="project-cover" role="img" aria-label="Capa ilustrativa do projeto Eletrônicos">
+              <span class="cover-number">01 / 03</span>
+              <i class="fa-solid fa-microchip cover-icon" aria-hidden="true"></i>
+              <span class="cover-title">Eletrônicos</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Análise de dados</span>
+
+              <h3>Eletrônicos</h3>
+
+              <p>
+                Projeto de visualização de dados voltado ao segmento
+                de eletrônicos, utilizando o Power BI para organizar
+                informações e facilitar sua interpretação.
+              </p>
+
+              <div class="tags">
+                <span class="tag">
+                  <i class="fa-solid fa-chart-column"></i> Power BI
+                </span>
+              </div>
+
+              <a
+                href="https://bit.ly/4A076Zl"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer">
+                Ver projeto
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJETO 02 -->
+          <article class="project-card reveal">
+
+            <div class="project-cover" role="img" aria-label="Capa ilustrativa do projeto Condomínio">
+              <span class="cover-number">02 / 03</span>
+              <i class="fa-solid fa-building cover-icon" aria-hidden="true"></i>
+              <span class="cover-title">Condomínio</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Gestão e indicadores</span>
+
+              <h3>Condomínio</h3>
+
+              <p>
+                Dashboard desenvolvido para apresentar informações
+                relacionadas à gestão condominial de maneira visual,
+                organizada e intuitiva.
+              </p>
+
+              <div class="tags">
+                <span class="tag">
+                  <i class="fa-solid fa-chart-column"></i> Power BI
+                </span>
+              </div>
+
+              <a
+                href="https://bit.ly/4AfuUJE"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer">
+                Ver projeto
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJETO 03 -->
+          <article class="project-card reveal">
+
+            <div class="project-cover" role="img" aria-label="Capa ilustrativa do projeto O preço de morar longe">
+              <span class="cover-number">03 / 03</span>
+              <i class="fa-solid fa-route cover-icon" aria-hidden="true"></i>
+              <span class="cover-title">Mobilidade</span>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Análise e visualização</span>
+
+              <h3>O preço de morar longe</h3>
+
+              <p>
+                Projeto com foco na análise dos custos relacionados
+                à distância entre moradia e outros destinos,
+                explorando a apresentação de dados no Power BI.
+              </p>
+
+              <div class="tags">
+                <span class="tag">
+                  <i class="fa-solid fa-chart-column"></i> Power BI
+                </span>
+              </div>
+
+              <a
+                href="https://drive.google.com/file/d/1yCCNSZlPSklre3DrxqA2VZizA_7eaoKJ/view?usp=drive_link"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer">
+                Ver projeto
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section class="section" id="formacao">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">03 / Educação</span>
+          <h2 class="section-title">Formação<span style="color:var(--accent-hover)">.</span></h2>
+          <p class="section-description">
+            Minha trajetória de aprendizado e desenvolvimento acadêmico.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2026 — Cursando</div>
+
+            <div class="timeline-content">
+              <h3>Power BI</h3>
+              <p>Formação em análise e visualização de dados.</p>
+              <p class="institution">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Fundação Bradesco
+              </p>
+            </div>
+          </article>
+
+          <!-- ADICIONE AQUI SUA GRADUAÇÃO EM ENGENHARIA MECÂNICA
+               QUANDO QUISER INFORMAR INSTITUIÇÃO E PERÍODO. -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICADOS -->
+    <section class="section" id="certificados">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">04 / Qualificações</span>
+          <h2 class="section-title">Certificados<span style="color:var(--accent-hover)">.</span></h2>
+          <p class="section-description">
+            Qualificações e conhecimentos complementares adquiridos
+            ao longo da minha trajetória.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2022 — 2024</div>
+
+            <div class="timeline-content">
+              <h3>Inglês Avançado</h3>
+              <p>Formação em língua inglesa.</p>
+              <p class="institution">
+                <i class="fa-solid fa-certificate"></i>
+                Microcamp
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- IDIOMAS -->
+    <section class="section" id="idiomas">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">05 / Comunicação</span>
+          <h2 class="section-title">Idiomas<span style="color:var(--accent-hover)">.</span></h2>
+          <p class="section-description">
+            Conhecimentos linguísticos para comunicação e aprendizado.
+          </p>
+        </div>
+
+        <div class="language-card reveal">
+          <div class="language-info">
+            <i class="fa-solid fa-language language-icon"></i>
+            <div>
+              <h3>Inglês</h3>
+              <p>Idioma estrangeiro</p>
+            </div>
+          </div>
+
+          <span class="language-level">Avançado</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section contact-section" id="contato">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">06 / Vamos conversar?</span>
+
+          <h2 class="section-title">
+            Entre em contato<span style="color:var(--accent-hover)">.</span>
+          </h2>
+
+          <p class="section-description">
+            Estou aberto a novas oportunidades, conexões profissionais
+            e projetos. Será um prazer conversar com você.
+          </p>
+        </div>
+
+        <div class="contact-cards">
+
+          <a
+            href="mailto:matheusbosa2007@gmail.com"
+            class="contact-card reveal">
+            <i class="fa-regular fa-envelope"></i>
+            <strong>E-mail</strong>
+            <span>Enviar mensagem</span>
+          </a>
+
+          <a
+            href="https://wa.me/5519971185121"
+            class="contact-card reveal"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <strong>WhatsApp</strong>
+            <span>Conversar comigo</span>
+          </a>
+
+          <a
+            href="https://github.com/TeteuBrz"
+            class="contact-card reveal"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i>
+            <strong>GitHub</strong>
+            <span>Ver repositórios</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <p>© 2026 Matheus Barbosa da Silva. Todos os direitos reservados.</p>
+
+      <a href="#inicio" class="back-top">
+        Voltar ao topo
+        <i class="fa-solid fa-arrow-up"></i>
+      </a>
+
+    </div>
+  </footer>
+
+  <script>
+    // =========================
+    // ALTERNÂNCIA DE TEMA
+    // =========================
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+
+      if (theme === 'light') {
+        themeIcon.className = 'fa-solid fa-moon';
+        themeToggle.setAttribute('aria-label', 'Ativar tema escuro');
+        themeToggle.setAttribute('title', 'Ativar tema escuro');
+      } else {
+        themeIcon.className = 'fa-solid fa-sun';
+        themeToggle.setAttribute('aria-label', 'Ativar tema claro');
+        themeToggle.setAttribute('title', 'Ativar tema claro');
+      }
+    }
+
+    let savedTheme = 'dark';
+
+    try {
+      savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    } catch (error) {
+      savedTheme = 'dark';
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      applyTheme(newTheme);
+
+      try {
+        localStorage.setItem('portfolio-theme', newTheme);
+      } catch (error) {
+        // O tema continua funcionando nesta sessão.
+      }
+    });
+
+    // =========================
+    // MENU MOBILE
+    // =========================
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const menuIcon = menuToggle.querySelector('i');
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu');
+      menuIcon.className = 'fa-solid fa-bars';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Fechar menu' : 'Abrir menu'
+      );
+
+      menuIcon.className = isOpen
+        ? 'fa-solid fa-xmark'
+        : 'fa-solid fa-bars';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    // =========================
+    // ANIMAÇÕES AO ROLAR A PÁGINA
+    // =========================
+
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add('visible');
+      });
+    }
+
+  </script>
+
+</body>
+</html>
